@@ -41,3 +41,6 @@ jobs:
           grep -q '<html' website/index.html
           grep -q 'PEIA' website/index.html
           echo "HTML basic checks OK"
+
+      - name: Validate PEIA lesson 01
+        run: node scripts/check-lesson-01.mjs
