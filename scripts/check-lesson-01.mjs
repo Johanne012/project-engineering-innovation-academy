@@ -51,10 +51,10 @@ for (const anchor of externalLinks) {
 
 const localLinks = [...html.matchAll(/<a\b[^>]*href="(\/[^"]*)"/gi)].map((m) => m[1]);
 for (const href of localLinks) {
-  const target = href === "/" ? "../index.html"
-    : href.endsWith("/") ? `../${href.slice(1)}index.html`
-    : `../${href.slice(1)}`;
-  const resolved = new URL(target, new URL("../website/lessons/01/", import.meta.url));
+  const target = href === "/" ? "index.html"
+    : href.endsWith("/") ? `${href.slice(1)}index.html`
+    : href.slice(1);
+  const resolved = new URL(`../website/${target}`, import.meta.url);
   try {
     readFileSync(resolved);
   } catch {
