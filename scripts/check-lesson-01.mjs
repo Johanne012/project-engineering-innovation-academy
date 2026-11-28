@@ -44,11 +44,11 @@ const fieldsetNames = new Set();
 for (const [index, match] of quizFieldsets.entries()) {
   const content = match[1];
   const legends = [...content.matchAll(/<legend\b[^>]*>/gi)];
-  assert.equal(legends.length, 1, `quiz question \${index + 1} must contain exactly one legend`);
+  assert.equal(legends.length, 1, "quiz question " + (index + 1) + " must contain exactly one legend");
   const names = [...content.matchAll(/<input\b[^>]*type="radio"[^>]*name="(q[1-5])"/gi)].map((m) => m[1]);
-  assert.equal(new Set(names).size, 1, `quiz question \${index + 1} must contain one radio group`);
-  assert.equal(names.length, 3, `quiz question \${index + 1} must contain exactly three radio choices`);
-  assert.ok(!fieldsetNames.has(names[0]), `quiz radio group \${names[0]} must not be nested or duplicated`);
+  assert.equal(new Set(names).size, 1, "quiz question " + (index + 1) + " must contain one radio group");
+  assert.equal(names.length, 3, "quiz question " + (index + 1) + " must contain exactly three radio choices");
+  assert.ok(!fieldsetNames.has(names[0]), "quiz radio group " + names[0] + " must not be nested or duplicated");
   fieldsetNames.add(names[0]);
 }
 assert.equal(fieldsetNames.size, 5, "quiz must expose five separate radio groups");
