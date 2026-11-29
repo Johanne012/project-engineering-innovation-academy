@@ -36,10 +36,10 @@ for (let i = 1; i <= 5; i++) {
   assert.equal(group.length, 3, `q${i} must provide exactly three answer choices`);
 }
 
-const quizForm = html.match(/<form\\b[^>]*id="quizForm"[^>]*>([\\s\\S]*?)<\\/form>/i);
+const quizForm = html.match(/<form\b[^>]*id="quizForm"[^>]*>([\s\S]*?)<\/form>/i);
 assert.ok(quizForm, "lesson must contain the quiz form");
 const quizMarkup = quizForm[1];
-const fieldsetTokens = [...quizMarkup.matchAll(/<\\/?fieldset\\b[^>]*>/gi)];
+const fieldsetTokens = [...quizMarkup.matchAll(/<\/?fieldset\b[^>]*>/gi)];
 let fieldsetDepth = 0;
 let questionCount = 0;
 let currentQuestion = null;
@@ -47,9 +47,9 @@ const questionNames = new Set();
 
 for (const token of fieldsetTokens) {
   const tag = token[0];
-  const isClosing = /^<\\//.test(tag);
+  const isClosing = /^<\//.test(tag);
   if (!isClosing) {
-    const isQuestion = /\\bclass="question"/i.test(tag);
+    const isQuestion = /\bclass="question"/i.test(tag);
     if (isQuestion) {
       assert.equal(fieldsetDepth, 0, "quiz question fieldsets must be siblings, not nested");
       assert.equal(currentQuestion, null, "quiz question fieldsets must not overlap");
@@ -61,9 +61,9 @@ for (const token of fieldsetTokens) {
     assert.ok(fieldsetDepth > 0, "quiz contains an unmatched fieldset closing tag");
     if (currentQuestion && fieldsetDepth === currentQuestion.depth) {
       const content = quizMarkup.slice(currentQuestion.start + tag.length, token.index);
-      const legends = [...content.matchAll(/<legend\\b[^>]*>/gi)];
+      const legends = [...content.matchAll(/<legend\b[^>]*>/gi)];
       assert.equal(legends.length, 1, "quiz question " + questionCount + " must contain exactly one legend");
-      const names = [...content.matchAll(/<input\\b[^>]*type="radio"[^>]*name="(q[1-5])"/gi)].map((m) => m[1]);
+      const names = [...content.matchAll(/<input\b[^>]*type="radio"[^>]*name="(q[1-5])"/gi)].map((m) => m[1]);
       assert.equal(new Set(names).size, 1, "quiz question " + questionCount + " must contain one radio group");
       assert.equal(names.length, 3, "quiz question " + questionCount + " must contain exactly three radio choices");
       assert.ok(!questionNames.has(names[0]), "quiz radio group " + names[0] + " must not be duplicated");
