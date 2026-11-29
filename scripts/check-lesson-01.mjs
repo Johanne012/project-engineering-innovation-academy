@@ -39,7 +39,7 @@ for (let i = 1; i <= 5; i++) {
 
 const quizForm = html.match(/<form\b[^>]*id="quizForm"[^>]*>([\s\S]*?)<\/form>/i);
 assert.ok(quizForm, "lesson must contain the quiz form");
-const quizMarkup = quizForm[1].replace(/<!--[\\s\\S]*?-->/g, "");
+const quizMarkup = quizForm[1].replace(/<!--[\s\S]*?-->/g, "");
 const fieldsetTokens = [...quizMarkup.matchAll(/<\/?fieldset\b[^>]*>/gi)];
 let fieldsetDepth = 0;
 let questionCount = 0;
