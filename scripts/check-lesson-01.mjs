@@ -34,11 +34,12 @@ for (let i = 1; i <= 5; i++) {
   assert.ok(allRadioNames.includes(`q${i}`), `missing quiz question q${i}`);
   const group = [...html.matchAll(new RegExp(`name="q${i}" value="([abc])"`, "g"))];
   assert.equal(group.length, 3, `q${i} must provide exactly three answer choices`);
+  assert.deepEqual(group.map((match) => match[1]).sort(), ["a", "b", "c"], `q${i} must provide a, b and c exactly once`);
 }
 
 const quizForm = html.match(/<form\b[^>]*id="quizForm"[^>]*>([\s\S]*?)<\/form>/i);
 assert.ok(quizForm, "lesson must contain the quiz form");
-const quizMarkup = quizForm[1];
+const quizMarkup = quizForm[1].replace(/<!--[\\s\\S]*?-->/g, "");
 const fieldsetTokens = [...quizMarkup.matchAll(/<\/?fieldset\b[^>]*>/gi)];
 let fieldsetDepth = 0;
 let questionCount = 0;
