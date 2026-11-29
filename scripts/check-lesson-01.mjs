@@ -22,6 +22,9 @@ for (const heading of requiredHeadings) {
   assert.ok(html.includes(heading), `missing lesson section: ${heading}`);
 }
 
+assert.match(html, /\.lesson \.small\{[^}]*color:var\(--muted\)/, "small text outside light panels must use the dark-theme muted color");
+assert.match(html, /\.lesson \.callout \.small,.lesson \.exercise \.small,.lesson \.quiz \.small/, "small text inside light panels must have a separate readable color");
+
 const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
 assert.equal(ids.size, [...html.matchAll(/\bid="([^"]+)"/g)].length, "HTML IDs must be unique");
 
@@ -29,17 +32,15 @@ for (const id of ["problem", "evidence", "outcome", "scope", "risk", "showExerci
   assert.ok(ids.has(id), `missing interactive element #${id}`);
 }
 
-const allRadioNames = [...html.matchAll(/name="(q[1-5])"/g)].map((m) => m[1]);
-for (let i = 1; i <= 5; i++) {
-  assert.ok(allRadioNames.includes(`q${i}`), `missing quiz question q${i}`);
-  const group = [...html.matchAll(new RegExp(`name="q${i}" value="([abc])"`, "g"))];
-  assert.equal(group.length, 3, `q${i} must provide exactly three answer choices`);
-  assert.deepEqual(group.map((match) => match[1]).sort(), ["a", "b", "c"], `q${i} must provide a, b and c exactly once`);
-}
-
 const quizForm = html.match(/<form\b[^>]*id="quizForm"[^>]*>([\s\S]*?)<\/form>/i);
 assert.ok(quizForm, "lesson must contain the quiz form");
 const quizMarkup = quizForm[1].replace(/<!--[\s\S]*?-->/g, "");
+function readAttribute(tag, name) {
+  const attributes = [...tag.matchAll(/([^\s=/>]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g)];
+  const attribute = attributes.find((match) => match[1].toLowerCase() === name.toLowerCase());
+  return attribute ? (attribute[2] ?? attribute[3] ?? attribute[4] ?? "") : null;
+}
+
 const fieldsetTokens = [...quizMarkup.matchAll(/<\/?fieldset\b[^>]*>/gi)];
 let fieldsetDepth = 0;
 let questionCount = 0;
@@ -55,20 +56,29 @@ for (const token of fieldsetTokens) {
       assert.equal(fieldsetDepth, 0, "quiz question fieldsets must be siblings, not nested");
       assert.equal(currentQuestion, null, "quiz question fieldsets must not overlap");
       questionCount++;
-      currentQuestion = { start: token.index, depth: fieldsetDepth + 1 };
+      currentQuestion = { start: token.index, openTagLength: tag.length, depth: fieldsetDepth + 1 };
     }
     fieldsetDepth++;
   } else {
     assert.ok(fieldsetDepth > 0, "quiz contains an unmatched fieldset closing tag");
     if (currentQuestion && fieldsetDepth === currentQuestion.depth) {
-      const content = quizMarkup.slice(currentQuestion.start + tag.length, token.index);
+      const content = quizMarkup.slice(currentQuestion.start + currentQuestion.openTagLength, token.index);
       const legends = [...content.matchAll(/<legend\b[^>]*>/gi)];
       assert.equal(legends.length, 1, "quiz question " + questionCount + " must contain exactly one legend");
-      const names = [...content.matchAll(/<input\b[^>]*type="radio"[^>]*name="(q[1-5])"/gi)].map((m) => m[1]);
-      assert.equal(new Set(names).size, 1, "quiz question " + questionCount + " must contain one radio group");
-      assert.equal(names.length, 3, "quiz question " + questionCount + " must contain exactly three radio choices");
-      assert.ok(!questionNames.has(names[0]), "quiz radio group " + names[0] + " must not be duplicated");
-      questionNames.add(names[0]);
+      const radioInputs = [...content.matchAll(/<input\b[^>]*>/gi)]
+        .map((match) => match[0])
+        .map((input) => ({
+          type: (readAttribute(input, "type") ?? "").toLowerCase(),
+          name: readAttribute(input, "name"),
+          value: readAttribute(input, "value"),
+        }))
+        .filter((input) => input.type === "radio" && input.name === "q" + questionCount);
+      assert.equal(radioInputs.length, 3, "quiz question " + questionCount + " must contain exactly three radio controls");
+      assert.deepEqual(radioInputs.map((input) => input.value).sort(), ["a", "b", "c"], "quiz question " + questionCount + " must provide radio values a, b and c exactly once");
+      const groupName = radioInputs[0]?.name;
+      assert.ok(groupName, "quiz question " + questionCount + " must contain one radio group");
+      assert.ok(!questionNames.has(groupName), "quiz radio group " + groupName + " must not be duplicated");
+      questionNames.add(groupName);
       currentQuestion = null;
     }
     fieldsetDepth--;
