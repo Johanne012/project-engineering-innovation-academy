@@ -23,7 +23,15 @@ for (const heading of requiredHeadings) {
 }
 
 assert.match(html, /\.lesson \.small\{[^}]*color:var\(--muted\)/, "small text outside light panels must use the dark-theme muted color");
-assert.match(html, /\.lesson \.callout \.small,.lesson \.exercise \.small,.lesson \.quiz \.small/, "small text inside light panels must have a separate readable color");
+const lightPanelSmallRule = html.match(/\.lesson \.callout \.small\s*,\s*\.lesson \.exercise \.small\s*,\s*\.lesson \.quiz \.small(?:\s*,[^{}]+)?\s*\{([^}]*)\}/i);
+assert.ok(lightPanelSmallRule, "small text inside light panels must have a dedicated rule");
+assert.match(lightPanelSmallRule[1], /(?:^|;)\s*color\s*:\s*#526174\s*(?:;|$)/i, "small text inside light panels must use the readable light-panel color");
+
+const exerciseResultRule = html.match(/#exerciseResult\s*\{([^}]*)\}/i);
+assert.ok(exerciseResultRule, "exercise result must have a dedicated wrapping rule");
+assert.match(exerciseResultRule[1], /(?:^|;)\s*white-space\s*:\s*pre-wrap\s*(?:;|$)/i, "exercise result must preserve line breaks");
+assert.match(exerciseResultRule[1], /(?:^|;)\s*overflow-wrap\s*:\s*anywhere\s*(?:;|$)/i, "exercise result must wrap long lines");
+assert.match(html, /result\.textContent\s*=\s*labels\.map/i, "exercise answers must be rendered as plain text");
 
 const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
 assert.equal(ids.size, [...html.matchAll(/\bid="([^"]+)"/g)].length, "HTML IDs must be unique");
