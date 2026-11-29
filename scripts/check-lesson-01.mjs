@@ -29,9 +29,9 @@ for (const id of ["problem", "evidence", "outcome", "scope", "risk", "showExerci
   assert.ok(ids.has(id), `missing interactive element #${id}`);
 }
 
-const questionNames = [...html.matchAll(/name="(q[1-5])"/g)].map((m) => m[1]);
+const allRadioNames = [...html.matchAll(/name="(q[1-5])"/g)].map((m) => m[1]);
 for (let i = 1; i <= 5; i++) {
-  assert.ok(questionNames.includes(`q${i}`), `missing quiz question q${i}`);
+  assert.ok(allRadioNames.includes(`q${i}`), `missing quiz question q${i}`);
   const group = [...html.matchAll(new RegExp(`name="q${i}" value="([abc])"`, "g"))];
   assert.equal(group.length, 3, `q${i} must provide exactly three answer choices`);
 }
