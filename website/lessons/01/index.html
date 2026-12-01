@@ -1,1 +1,271 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ما المشروع؟ | PEIA</title><link rel="stylesheet" href="/style.css"></head><body><header><div class="wrap nav"><a class="brand" href="/">PEIA <b>ACADEMY</b></a><nav><a href="/curriculum/">المنهج</a><a href="/">الرئيسية</a></nav></div></header><main class="wrap"><section class="lesson"><span class="tag">الوحدة 01 · المحاضرة 1</span><h1>ما المشروع؟</h1><p class="lead">الفرق بين الفكرة والفرصة والحل والمنتج، وكيف نبدأ من مشكلة حقيقية.</p><h2>الأهداف التعليمية</h2><ul><li>تعريف المشروع بوضوح.</li><li>التمييز بين الفكرة والفرصة والحل والمنتج.</li><li>تحديد عناصر مشروع قابل للتنفيذ.</li></ul><h2>المفاهيم الأساسية</h2><p>المشروع عمل مؤقت يهدف إلى إنشاء منتج أو خدمة أو نتيجة فريدة. الفكرة قد تكون مجرد تخيل، بينما الفرصة مرتبطة بمشكلة أو حاجة قابلة للتحقق.</p><h2>الخلاصة</h2><p>ابدأ من مشكلة حقيقية، تحقق من الطلب، ثم صمّم حلاً بسيطاً يمكن قياسه.</p><p class="note">هذا محتوى أولي مستعاد من الموقع المنشور. سيتم توسيعه لاحقاً بمصادر ومراجع.</p></section></main><footer class="wrap">PEIA Academy · أكاديمية هندسة المشاريع والابتكار</footer></body></html>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="محاضرة تأسيسية في هندسة المشاريع: تعريف المشروع، الفرصة، المخرجات والنتائج، دورة الحياة، أصحاب المصلحة، القيود والمخاطر، وتمرين تطبيقي.">
+<title>ما المشروع؟ من الفكرة إلى نتيجة قابلة للتحقق | PEIA</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+.lesson{max-width:900px;margin:34px auto 70px;line-height:1.9}
+.lesson h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.25;margin:14px 0}
+.lesson h2{margin:38px 0 12px;font-size:1.55rem}
+.lesson h3{margin:20px 0 8px;font-size:1.12rem}
+.lesson p,.lesson li{line-height:1.9}
+.lesson .lead{font-size:1.12rem;color:var(--muted)}
+.lesson .tag{display:inline-block;padding:5px 11px;border-radius:99px;background:#e8f1e1;color:#31572b;font-size:.82rem;font-weight:800}
+.lesson .callout{padding:17px 19px;border-right:4px solid #6c9d49;background:#f3f7ef;border-radius:10px;margin:18px 0}
+.lesson .caution{border-right-color:#b88632;background:#fff8e9}
+.lesson .definition{font-size:1.15rem;font-weight:700}
+.lesson .table-wrap{overflow-x:auto;margin:16px 0}
+.lesson table{border-collapse:collapse;width:100%;min-width:570px;background:#fff}
+.lesson th,.lesson td{border:1px solid #dfe6df;padding:10px 12px;text-align:right;vertical-align:top}
+.lesson th{background:#edf3e9}
+.lesson .steps{counter-reset:step;list-style:none;padding:0}
+.lesson .steps li{counter-increment:step;padding:12px 48px 12px 12px;position:relative;border-bottom:1px solid #e4e9e2}
+.lesson .steps li:before{content:counter(step);position:absolute;right:8px;top:12px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#203c2d;color:white;font-weight:800}
+.lesson .exercise,.lesson .quiz{padding:20px;background:#f7f9f5;border:1px solid #dfe7d9;border-radius:14px;margin:20px 0}
+.lesson .exercise label,.lesson .quiz label{display:block;font-weight:700;margin:12px 0 5px}
+.lesson input[type=text],.lesson textarea,.lesson select{width:100%;padding:10px;border:1px solid #cbd5c8;border-radius:8px;background:#fff;font:inherit}
+.lesson textarea{min-height:90px}
+.lesson button{border:0;border-radius:8px;background:#203c2d;color:white;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;margin-top:12px}
+.lesson .answer{padding:10px 12px;margin-top:10px;border-radius:8px;background:#e8f4e7;display:none}
+.lesson .answer.show{display:block}
+.lesson #exerciseResult{white-space:pre-wrap;overflow-wrap:anywhere}
+.lesson .question{padding:12px 0;border-bottom:1px solid #dfe7d9}
+.lesson .question p{font-weight:750;margin:0 0 7px}
+.lesson .question label{font-weight:400;margin:5px 0}
+.lesson .callout,.lesson .exercise,.lesson .quiz,.lesson .answer,.lesson table{color:#142238}
+.lesson .callout p,.lesson .exercise p,.lesson .quiz p,.lesson .answer p,.lesson .question,.lesson .question p,.lesson .question label,.lesson .exercise label,.lesson .quiz label,.lesson th,.lesson td{color:#142238}
+.lesson .small{font-size:.88rem;color:var(--muted)}
+.lesson .callout .small,.lesson .exercise .small,.lesson .quiz .small,.lesson .answer .small,.lesson table .small{color:#526174}
+.lesson .refs li{margin:8px 0;overflow-wrap:anywhere}
+.lesson a{overflow-wrap:anywhere}
+@media(max-width:620px){.lesson{margin:22px auto 50px}.lesson .exercise,.lesson .quiz{padding:14px}.lesson h2{font-size:1.35rem}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="/">PEIA <b>ACADEMY</b></a><nav><a href="/curriculum/">المنهج</a><a href="/">الرئيسية</a></nav></div></header>
+<main class="wrap">
+<article class="lesson">
+<span class="tag">الوحدة 01 · المحاضرة 1 · أساسيات هندسة المشاريع</span>
+<h1>ما المشروع؟ من الفكرة إلى نتيجة قابلة للتحقق</h1>
+<p class="lead">هذه المحاضرة تضع أساساً عملياً للتمييز بين الفكرة والفرصة والمشروع والمنتج والتشغيل. ستتعلم كيف تصوغ مشروعاً بحيث يمكن فهمه وتقييمه والتحقق من نتائجه، قبل أن تنفق الوقت والمال على التنفيذ.</p>
+<div class="callout"><strong>الفكرة المركزية:</strong> المشروع ليس مجرد نشاط أو قائمة مهام. إنه جهد مؤقت ومنظم لإنشاء مخرج فريد، ضمن سياق من الاحتياجات والقيود وأصحاب المصلحة، بهدف تحقيق نتيجة ذات قيمة.</div>
+
+<h2>1. أهداف التعلم</h2>
+بنهاية المحاضرة، ينبغي أن تكون قادراً على:
+<ul>
+<li>شرح تعريف المشروع وسبب كون «المؤقت» لا يعني بالضرورة «قصير المدة».</li>
+<li>التمييز بين الفكرة والاحتياج والفرصة والحل والمخرج والنتيجة.</li>
+<li>التفريق بين المشروع والعمل التشغيلي المستمر.</li>
+<li>تحديد المستفيدين وأصحاب المصلحة والحدود الأولية للنطاق.</li>
+<li>صياغة هدف قابل للقياس ومؤشرات تحقق أولية.</li>
+<li>كشف الافتراضات والمخاطر قبل الالتزام بالتنفيذ.</li>
+</ul>
+
+<h2>2. تعريف المشروع ومكوناته</h2>
+<p class="definition">وفق تعريف معهد إدارة المشاريع PMI: المشروع جهد مؤقت يُنفذ لإنشاء منتج أو خدمة أو نتيجة فريدة.</p>
+<p>يتضمن هذا التعريف ثلاثة عناصر يجب ألا نخلط بينها:</p>
+<ul>
+<li><strong>جهد مؤقت:</strong> للعمل بداية ونهاية أو نقطة إغلاق محددة. قد ينتهي بتحقيق الهدف، أو بقرار إيقاف مبرر إذا لم يعد الهدف قابلاً للتحقيق أو لم تعد الحاجة قائمة.</li>
+<li><strong>مخرج فريد:</strong> شيء محدد يتم إنشاؤه أو تغييره أو تسليمه. قد يكون منتجاً مادياً، أو خدمة، أو نظاماً، أو قدرة جديدة، أو نتيجة موثقة.</li>
+<li><strong>عمل منظم:</strong> أنشطة مترابطة وقرارات وموارد ومسؤوليات تُدار للوصول إلى المخرج، لا مجرد انشغال أو نشاط عشوائي.</li>
+</ul>
+<div class="callout caution"><strong>تصحيح مفهوم شائع:</strong> مؤقت لا تعني أن الناتج مؤقت. قد يستغرق بناء جسر ثلاث سنوات، ثم يبقى مستخدماً لعقود. الذي ينتهي هو جهد المشروع، وليس بالضرورة المنتج أو أثره.</div>
+
+<h2>3. الفكرة ليست فرصة، والفرصة ليست حلاً</h2>
+<p>تبدأ مشاريع كثيرة بفكرة جذابة، لكن جاذبية الفكرة لا تثبت وجود حاجة حقيقية أو قدرة على تقديم قيمة. استخدم التسلسل التالي:</p>
+<ol class="steps">
+<li><strong>ملاحظة أو فكرة:</strong> تصور أولي لما يمكن فعله. مثال: «نحتاج تطبيقاً لتنظيم مواعيد العيادات».</li>
+<li><strong>احتياج أو مشكلة:</strong> وصف ما يعانيه شخص أو جهة، مع سياق وأدلة أولية. مثال: «يتكرر تضارب المواعيد ويضطر المرضى إلى الانتظار دون معرفة وقتهم».</li>
+<li><strong>فرصة:</strong> مشكلة تستحق المعالجة، لدى فئة محددة، مع قيمة محتملة وإمكانية واقعية للتدخل.</li>
+<li><strong>حل مفترض:</strong> طريقة مقترحة لتلبية الاحتياج. قد يكون تطبيقاً، أو تغيير إجراء، أو خدمة هاتفية، أو لوحة مواعيد بسيطة.</li>
+<li><strong>مشروع:</strong> عمل محدود النطاق والمدة لاختبار الحل أو بنائه وتسليمه وفق معايير قبول واضحة.</li>
+<li><strong>نتيجة:</strong> أثر يمكن ملاحظته أو قياسه، مثل تقليل حالات تضارب المواعيد أو تقليل وقت الانتظار.</li>
+</ol>
+<p>لا تقفز مباشرة من الفكرة إلى بناء النظام. تحقق أولاً من المشكلة، ومن يتأثر بها، وما الذي سيعد تحسناً حقيقياً.</p>
+
+<h2>4. المشروع مقابل التشغيل المستمر</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>وجه المقارنة</th><th>المشروع</th><th>التشغيل</th></tr></thead>
+<tbody>
+<tr><td>الطبيعة</td><td>مؤقت وله غرض ومخرج محددان</td><td>مستمر ومتكرر للحفاظ على الخدمة أو النشاط</td></tr>
+<tr><td>الهدف</td><td>إنشاء أو تغيير أو تسليم شيء</td><td>تقديم الخدمة والمحافظة على الأداء</td></tr>
+<tr><td>النهاية</td><td>إغلاق عند التسليم أو الإلغاء أو تحقق شرط الإنهاء</td><td>يستمر ما دامت الحاجة التشغيلية قائمة</td></tr>
+<tr><td>مثال</td><td>إنشاء نظام حجز جديد وإطلاقه</td><td>إدارة الحجوزات اليومية ودعم المستخدمين</td></tr>
+</tbody></table></div>
+<p>قد يتداخل الاثنان: ينشئ المشروع نظاماً جديداً، ثم تنتقل مسؤولية تشغيله وصيانته إلى فريق تشغيلي. لذلك يجب التخطيط للتسليم والتشغيل والصيانة قبل إغلاق المشروع، لا بعده فقط.</p>
+
+<h2>5. المخرج والنتيجة والقيمة</h2>
+<p>من الأخطاء الشائعة اعتبار تسليم المخرج دليلاً كافياً على نجاح المشروع. هناك فرق بين ما ننتجه وما يتغير بسببه:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>المستوى</th><th>المعنى</th><th>مثال في مشروع المواعيد</th></tr></thead>
+<tbody>
+<tr><td>نشاط</td><td>عمل يُنفذ</td><td>مقابلة موظفي الاستقبال</td></tr>
+<tr><td>مخرج (Output)</td><td>منتج أو خدمة أو وثيقة تم تسليمها</td><td>نظام حجز يعمل</td></tr>
+<tr><td>نتيجة (Outcome)</td><td>تغير يحدث عند الاستخدام</td><td>انخفاض تضارب المواعيد</td></tr>
+<tr><td>أثر (Impact)</td><td>تغير أوسع أو أطول مدى</td><td>تحسن الوصول إلى الخدمة ورضا المرضى</td></tr>
+</tbody></table></div>
+<p class="small">هذا التقسيم إلى نشاط ومخرج ونتيجة وأثر إطار تحليلي تعليمي مفيد، وقد تختلف المصطلحات وحدودها بين المؤسسات والمناهج. المهم أن يحدد المشروع ما الذي سيسلمه وما التغير الذي يريد قياسه.</p>
+<p>القيمة لا تُفترض لمجرد أن المنتج يعمل. يجب تحديد من يستفيد، وكيف ستظهر الفائدة، وما إذا كانت الفائدة تستحق تكلفة البناء والتشغيل والتغيير.</p>
+
+<h2>6. من هم أصحاب المصلحة؟</h2>
+<p>صاحب المصلحة هو فرد أو مجموعة يمكن أن تؤثر في المشروع أو تتأثر به أو ترى أن لها مصلحة فيه. لا تقتصر القائمة على العميل الذي يدفع.</p>
+<ul>
+<li><strong>المستخدمون:</strong> يتعاملون مع المنتج أو الخدمة يومياً.</li>
+<li><strong>العميل أو الجهة الراعية:</strong> تطلب العمل أو تموله أو تعتمد نتائجه.</li>
+<li><strong>فريق التنفيذ:</strong> يصمم ويبني ويختبر ويسلم.</li>
+<li><strong>التشغيل والدعم:</strong> يتحملان مسؤولية استمرار الخدمة بعد التسليم.</li>
+<li><strong>جهات أخرى:</strong> قد تشمل مورّدين أو جهات تنظيمية أو شركاء أو مجتمعاً يتأثر بالنتيجة.</li>
+</ul>
+<p>اسأل لكل فئة: ما حاجتها؟ ما الذي تعتبره نجاحاً؟ ما الذي قد تخشاه؟ وما القرار أو المعلومة التي تحتاجها؟ اختلاف التوقعات لا يختفي بتجاهله؛ يجب كشفه مبكراً.</p>
+
+<h2>7. صياغة هدف ونطاق قابلين للفهم</h2>
+<p>الهدف الجيد يوضح التغيير المقصود، والفئة المستفيدة، والموعد أو الفترة، ومؤشر القياس. تجنب أهدافاً فضفاضة مثل «إنشاء أفضل نظام» أو «تحسين الخدمة بالكامل».</p>
+<div class="callout"><strong>صياغة ضعيفة:</strong> بناء تطبيق مواعيد حديث.<br><strong>صياغة أفضل:</strong> خلال 10 أسابيع، تجربة سير حجز رقمي مع عيادة واحدة، بحيث يستطيع موظف الاستقبال تسجيل الموعد والتحقق منه، ويُقاس النجاح بنسبة الحجوزات التي لا تحتاج إلى إعادة إدخال وبمعدل تضارب المواعيد مقارنة بخط أساس موثق.</div>
+<p>النطاق يحدد ما يدخل في العمل وما لا يدخل فيه. في التجربة السابقة قد يشمل النطاق: تسجيل الموعد، تعديله، وإظهار قائمة يومية. وقد يستبعد: الدفع الإلكتروني، التكامل مع التأمين، وإدارة ملفات المرضى. كتابة الاستبعادات تحمي الفريق من توسع غير منضبط في المتطلبات.</p>
+
+<h2>8. القيود والافتراضات والمخاطر</h2>
+<ul>
+<li><strong>قيد:</strong> حد معروف يجب احترامه، مثل ميزانية قصوى أو موعد إلزامي أو تقنية مفروضة.</li>
+<li><strong>افتراض:</strong> أمر نتعامل معه مؤقتاً على أنه صحيح رغم أنه لم يُثبت بعد. يجب تسجيله واختباره.</li>
+<li><strong>مخاطرة:</strong> حدث أو ظرف غير مؤكد قد يؤثر في الأهداف. قيّم احتماله وأثره واستجابة مناسبة له.</li>
+<li><strong>اعتماد خارجي:</strong> شيء يحتاجه المشروع من جهة أخرى، مثل موافقة أو واجهة تقنية أو بيانات أو توريد.</li>
+</ul>
+<p>مثال: «سيستخدم 100 شخص النظام» ليس حقيقة إذا لم يُختبر الطلب؛ إنه افتراض. إذا لم يتحقق، فقد يصبح ذلك خطراً على جدوى المشروع. أما «يجب إطلاق التجربة قبل بداية الفصل» فهو قيد زمني إذا كان الموعد ملزماً فعلاً.</p>
+
+<h2>9. دورة حياة المشروع: إطار للتوجيه لا وصفة جامدة</h2>
+<p>تختلف أسماء المراحل وطريقة ترتيبها باختلاف طبيعة العمل. ويمكن استخدام هذا التسلسل العام كخريطة تفكير:</p>
+<ol class="steps">
+<li><strong>الاكتشاف والتبرير:</strong> فهم المشكلة والاحتياج والقيمة المحتملة والبدائل.</li>
+<li><strong>التعريف والتخطيط:</strong> تحديد الهدف والنطاق وأصحاب المصلحة والموارد والجدول والمخاطر ومعايير القبول.</li>
+<li><strong>التنفيذ والتطوير:</strong> إنتاج المخرجات وإدارة العمل والتواصل مع المعنيين.</li>
+<li><strong>التحقق والتقييم:</strong> فحص المخرجات مقابل المتطلبات، ثم التأكد من ملاءمتها لحاجة المستخدمين.</li>
+<li><strong>التسليم والإغلاق:</strong> قبول المخرجات، نقل المعرفة والمسؤوليات، توثيق الدروس، وإغلاق الالتزامات.</li>
+</ol>
+<p>قد تعود الفرق إلى مراحل سابقة عند ظهور دليل جديد. كما يمكن أن يكون التسليم متدرجاً أو تكرارياً. تؤكد إرشادات ISO 21502 أن إدارة المشاريع قابلة للتطبيق على أنواع متعددة من المؤسسات والمشاريع، وبمقاربات تسليم مختلفة؛ لذلك لا ينبغي فرض منهج واحد على كل مشروع.</p>
+
+<h2>10. التحقق من المخرج أم التحقق من ملاءمة الحل؟</h2>
+<p>هناك سؤالان مختلفان:</p>
+<ul>
+<li><strong>التحقق (Verification):</strong> هل بُني المخرج وفق المتطلبات والمواصفات المتفق عليها؟ مثال: هل يمنع النظام حجز الموعد نفسه مرتين وفق قاعدة القبول؟</li>
+<li><strong>التصديق/التحقق من الملاءمة (Validation):</strong> هل المخرج هو الحل المناسب فعلاً لحاجة المستخدم وفي بيئة الاستخدام؟ مثال: هل يقلل النظام الارتباك والانتظار أم يضيف خطوات تعيق الموظفين؟</li>
+</ul>
+<p>قد ينجح النظام في الاختبارات التقنية، لكنه لا يحل المشكلة الأصلية. والعكس لا يبرر تجاهل المتطلبات أو الأعطال. نحتاج النوعين معاً.</p>
+
+<h2>11. متى نبدأ؟ ومتى نوقف؟</h2>
+<p>قبل الالتزام بمشروع كبير، حدد أصغر اختبار يمكن أن يقلل أكبر قدر من عدم اليقين. قد تكون مقابلات منظمة، أو نموذجاً أولياً، أو تجربة يدوية، أو تحليل بيانات متاحة بإذن مناسب. لا تبنِ نظاماً كاملاً لإثبات فرضية يمكن اختبارها بطريقة أقل تكلفة.</p>
+<p>ويجب أن تكون هناك شروط قرار واضحة: الاستمرار إذا ظهرت أدلة كافية؛ تعديل الفرضية إذا كانت الإشارات مختلطة؛ والتوقف إذا ثبت أن الحاجة ضعيفة أو المخاطر غير مقبولة أو أن البديل أبسط وأفضل.</p>
+<div class="callout caution"><strong>مبدأ هندسي:</strong> إيقاف مشروع لم يعد مبرراً ليس فشلاً إدارياً بالضرورة. الاستمرار في إنفاق الموارد بعد زوال المبرر قد يكون القرار الأسوأ.</div>
+
+<h2>12. دراسة حالة قصيرة: تنظيم مواعيد مركز تدريبي</h2>
+<p>يشكو مركز تدريبي من تكرار الحجز لنفس القاعة، وتأخر إبلاغ المدربين بالتغييرات. يقترح أحد الموظفين بناء منصة متكاملة.</p>
+<h3>كيف نفكر قبل البناء؟</h3>
+<ol>
+<li>نجمع بيانات عن عدد حالات التعارض وأسبابها خلال فترة محددة.</li>
+<li>نرسم سير العمل الحالي ونحدد أين يحدث الخطأ.</li>
+<li>نتحدث مع الموظفين والمدربين والمتدربين، لا مع صاحب الفكرة فقط.</li>
+<li>نقارن بدائل: سجل موحد، أداة جاهزة، تعديل الإجراء، أو نظام مخصص.</li>
+<li>نختار تجربة محدودة ونحدد معيار نجاح وفشل قبل تشغيلها.</li>
+</ol>
+<p><strong>مثال لمعيار قبول:</strong> لا يمكن حفظ حجزين متداخلين للقاعة نفسها في الفترة نفسها. <strong>مثال لمؤشر نتيجة:</strong> انخفاض التعارضات المسجلة خلال التجربة مقارنة بخط الأساس. الأول يختبر سلوك المنتج؛ والثاني يختبر أثره في العمل.</p>
+
+<section class="exercise">
+<h2>13. تمرين تطبيقي</h2>
+<p>اختر مشكلة حقيقية تعرفها في عمل أو دراسة أو مجتمع أو نشاط تجاري. لا تبدأ باقتراح تطبيق أو تقنية؛ ابدأ بوصف المشكلة.</p>
+<label for="problem">1. ما المشكلة؟ ومن يتأثر بها؟</label>
+<textarea id="problem" placeholder="صف المشكلة، والفئة المتأثرة، ومتى وأين تظهر..."></textarea>
+<label for="evidence">2. ما الدليل الذي لديك؟ وما الذي لا تعرفه بعد؟</label>
+<textarea id="evidence" placeholder="ملاحظات، بيانات، مقابلات، افتراضات تحتاج إلى اختبار..."></textarea>
+<label for="outcome">3. ما النتيجة التي تريد تحقيقها وكيف ستقيسها؟</label>
+<textarea id="outcome" placeholder="حدد مؤشراً قابلاً للقياس وخط أساس إن أمكن..."></textarea>
+<label for="scope">4. ما الذي ستدخله في تجربة أولى، وما الذي ستستبعده؟</label>
+<textarea id="scope" placeholder="داخل النطاق... خارج النطاق..."></textarea>
+<label for="risk">5. ما أكبر افتراض أو مخاطرة؟ وكيف ستختبره بأقل تكلفة؟</label>
+<textarea id="risk" placeholder="الافتراض أو الخطر... الاختبار الأقل تكلفة..."></textarea>
+<button type="button" id="showExercise">اعرض ملخص التمرين</button>
+<div class="answer" id="exerciseResult" aria-live="polite"></div>
+<p class="small">هذا التمرين يبقى داخل الصفحة ولا يرسل إجاباتك إلى أي جهة.</p>
+</section>
+
+<section class="quiz">
+<h2>14. اختبار الفهم</h2>
+<p>اختر إجابة واحدة لكل سؤال، ثم افحص نتيجتك. الاختبار للتعلم الذاتي وليس اعتماداً مهنياً.</p>
+<form id="quizForm">
+<fieldset class="question"><legend>1. ما الذي يجعل العمل مشروعاً في التعريف الأساسي؟</legend>
+<label><input type="radio" name="q1" value="a"> تكرار نشاط يومي بلا نهاية محددة</label>
+<label><input type="radio" name="q1" value="b"> جهد مؤقت لإنشاء مخرج فريد</label>
+<label><input type="radio" name="q1" value="c"> وجود فريق كبير فقط</label></fieldset>
+<fieldset class="question"><legend>2. ما العبارة الأدق عن «المؤقت»؟</legend>
+<label><input type="radio" name="q2" value="a"> يجب أن يكون المشروع قصيراً</label>
+<label><input type="radio" name="q2" value="b"> يجب أن يختفي المنتج عند انتهاء المشروع</label>
+<label><input type="radio" name="q2" value="c"> جهد المشروع له نهاية، وقد يستمر أثر مخرجه</label></fieldset>
+<fieldset class="question"><legend>3. أي مما يلي يمثل نتيجة لا مجرد مخرج؟</legend>
+<label><input type="radio" name="q3" value="a"> نشر نظام الحجز</label>
+<label><input type="radio" name="q3" value="b"> انخفاض حالات تضارب المواعيد</label>
+<label><input type="radio" name="q3" value="c"> عقد اجتماع للفريق</label></fieldset>
+<fieldset class="question"><legend>4. ما الفرق الأقرب بين التحقق والملاءمة؟</legend>
+<label><input type="radio" name="q4" value="a"> التحقق يقارن المخرج بالمتطلبات؛ والملاءمة تفحص تلبية حاجة المستخدم</label>
+<label><input type="radio" name="q4" value="b"> المصطلحان يعنيان الشيء نفسه دائماً</label>
+<label><input type="radio" name="q4" value="c"> الملاءمة تعني فقط نجاح البناء البرمجي</label></fieldset>
+<fieldset class="question"><legend>5. ما التصرف الأفضل عند وجود افتراض عالي الأثر لم يُختبر؟</legend>
+<label><input type="radio" name="q5" value="a"> اعتباره حقيقة لتسريع التنفيذ</label>
+<label><input type="radio" name="q5" value="b"> تجاهله حتى الإطلاق</label>
+<label><input type="radio" name="q5" value="c"> تسجيله وتصميم اختبار مبكر منخفض التكلفة</label></fieldset>
+<button type="submit">احسب النتيجة</button>
+<div class="answer" id="quizResult" aria-live="polite"></div>
+</form>
+</section>
+
+<h2>15. خلاصة المحاضرة</h2>
+<ul>
+<li>المشروع جهد مؤقت ينتج مخرجاً فريداً؛ وليس مرادفاً للتشغيل اليومي.</li>
+<li>الفكرة لا تثبت وجود فرصة. افهم المشكلة واجمع الدليل قبل اختيار الحل.</li>
+<li>ميّز بين النشاط والمخرج والنتيجة والأثر، ولا تقِس النجاح بعدد الميزات وحده.</li>
+<li>حدد أصحاب المصلحة والهدف والنطاق والاستبعادات والقيود والافتراضات والمخاطر.</li>
+<li>اجمع بين التحقق من مطابقة المخرج للمتطلبات والتحقق من ملاءمته لحاجة المستخدم.</li>
+<li>اختبر أكبر أوجه عدم اليقين مبكراً، واحتفظ بقرار الاستمرار أو التعديل أو الإيقاف.</li>
+</ul>
+
+<h2>16. مراجع للقراءة والتوسع</h2>
+<p>المراجع التالية تدعم التعريفات والمنهجيات العامة. بعض المعايير الكاملة محمية بحقوق نشر أو تتطلب شراء؛ لا ندعي أن هذه المحاضرة بديل عنها.</p>
+<ul class="refs">
+<li><strong>Project Management Institute (PMI)</strong> — <a href="https://www.pmi.org/about/what-is-a-project" target="_blank" rel="noopener">What is a Project, Examples and the Project Lifecycle</a>. مرجع لتعريف المشروع ودورة حياته.</li>
+<li><strong>ISO 21502:2020</strong> — <a href="https://www.iso.org/standard/74947.html" target="_blank" rel="noopener">Project, programme and portfolio management — Guidance on project management</a>. المعيار المنشور لإرشادات إدارة المشاريع؛ راجع صفحة ISO لحالة المراجعة والإصدار.</li>
+<li><strong>NASA Systems Engineering Handbook</strong> — <a href="https://www.nasa.gov/reference/system-engineering-handbook-appendix/" target="_blank" rel="noopener">Appendix and handbook resources</a>. مرجع هندسي لمفاهيم المتطلبات والتحقق والتصديق وإشراك أصحاب المصلحة.</li>
+<li><strong>NASA Systems Engineering Handbook (PDF)</strong> — <a href="https://science.nasa.gov/wp-content/uploads/2023/04/nasa_systems_engineering_handbook_0.pdf" target="_blank" rel="noopener">النسخة المنشورة للقراءة</a>. راجع أجزاء التحقق من المنتج وملاءمته وتخطيط المتطلبات.</li>
+</ul>
+<p class="small">إعداد تعليمي أولي: PEIA Academy · تاريخ مراجعة المحتوى: 29 نوفمبر 2026. هذه مادة تعليمية عامة، وليست استشارة قانونية أو مالية أو شهادة اعتماد.</p>
+</article>
+</main>
+<footer class="wrap">PEIA Academy · أكاديمية هندسة المشاريع والابتكار</footer>
+<script>
+(function(){
+const fields=['problem','evidence','outcome','scope','risk'];
+const button=document.getElementById('showExercise');
+button.addEventListener('click',function(){
+ const labels=['المشكلة والمتأثرون','الأدلة والمجهول','النتيجة والقياس','النطاق والاستبعادات','الافتراض أو الخطر والاختبار'];
+ const values=fields.map(id=>document.getElementById(id).value.trim());
+ const result=document.getElementById('exerciseResult');
+ if(values.every(v=>!v)){result.textContent='اكتب إجابة واحدة على الأقل حتى تتمكن من مراجعتها.';result.classList.add('show');return;}
+ result.textContent=labels.map((label,i)=>label+': '+(values[i]||'لم تتم الإجابة')).join('\n\n');
+ result.classList.add('show');
+});
+document.getElementById('quizForm').addEventListener('submit',function(event){
+ event.preventDefault();
+ const answers={q1:'b',q2:'c',q3:'b',q4:'a',q5:'c'};
+ let score=0,missing=0;
+ Object.keys(answers).forEach(name=>{
+  const selected=document.querySelector('input[name="'+name+'"]:checked');
+  if(!selected)missing++;
+  else if(selected.value===answers[name])score++;
+ });
+ const result=document.getElementById('quizResult');
+ result.textContent='نتيجتك: '+score+' من 5. '+(missing?'لم تجب عن '+missing+' سؤال/أسئلة. ':'')+(score===5?'ممتاز؛ استوعبت الفروق الأساسية.':score>=3?'جيد. راجع الأقسام المرتبطة بالإجابات التي أخطأت فيها.':'أعد قراءة المحاضرة ثم حاول مرة أخرى.');
+ result.classList.add('show');
+});
+})();
+</script>
+</body>
+</html>
