@@ -22,6 +22,10 @@ jobs:
           test -f website/style.css
           test -f website/robots.txt
           test -f website/sitemap.xml
+          grep -q '<meta name="description"' website/curriculum/index.html
+          grep -q '<link rel="canonical"' website/curriculum/index.html
+          grep -q '<meta name="description"' website/youtube/index.html
+          grep -q '<link rel="canonical"' website/youtube/index.html
           test -d website/curriculum
           test -d website/lessons/01
           test -d website/youtube
