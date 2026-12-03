@@ -45,6 +45,15 @@ jobs:
           grep -q '<html' website/index.html
           grep -q 'PEIA' website/index.html
           echo "HTML basic checks OK"
+      - name: Check keyboard accessibility
+        run: |
+          for page in website/index.html website/curriculum/index.html website/youtube/index.html website/lessons/01/index.html; do
+            grep -q 'class="skip-link" href="#main-content"' "$page"
+            grep -q 'id="main-content"' "$page"
+          done
+          grep -q ':focus-visible' website/style.css
+          grep -q 'prefers-reduced-motion' website/style.css
+          echo "Keyboard navigation and reduced-motion checks OK"
 
       - name: Validate PEIA lesson 01
         run: node scripts/check-lesson-01.mjs
