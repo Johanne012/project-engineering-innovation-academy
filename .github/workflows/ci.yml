@@ -50,7 +50,7 @@ jobs:
           echo "HTML basic checks OK"
       - name: Check keyboard accessibility
         run: |
-          for page in website/index.html website/curriculum/index.html website/youtube/index.html website/lessons/01/index.html; do
+          for page in website/index.html website/curriculum/index.html website/youtube/index.html website/lessons/01/index.html website/lessons/02/index.html; do
             grep -q 'class="skip-link" href="#main-content"' "$page"
             grep -q 'id="main-content"' "$page"
           done
