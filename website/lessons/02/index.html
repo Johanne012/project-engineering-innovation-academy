@@ -98,7 +98,7 @@
 const worksheetFields = ["idea","problem","hypothesis","test","threshold","options"];
 document.getElementById("showWorksheet").addEventListener("click", () => {
   const labels = ["الفكرة والشريحة","المشكلة والدليل","الفرضية الحرجة","الاختبار الأصغر","معيار النجاح والتوقف","البدائل"];
-  const result = labels.map((label,index) => label + ": " + (document.getElementById(worksheetFields[index]).value.trim() || "لم يُحدد بعد")).join("\\n\\n");
+  const result = labels.map((label,index) => label + ": " + (document.getElementById(worksheetFields[index]).value.trim() || "لم يُحدد بعد")).join("\n\n");
   const output = document.getElementById("worksheetResult");
   output.textContent = result;
   output.classList.add("show");
@@ -115,7 +115,7 @@ document.getElementById("quizForm").addEventListener("submit", event => {
     return (index + 1) + ". " + (correct ? "صحيح" : "راجع الفكرة في هذا السؤال");
   });
   const result = document.getElementById("quizResult");
-  result.textContent = "نتيجتك: " + score + " من " + answers.length + "\\n" + feedback.join("\\n");
+  result.textContent = "نتيجتك: " + score + " من " + answers.length + "\n" + feedback.join("\n");
   result.classList.add("show");
 });
 </script></body></html>
