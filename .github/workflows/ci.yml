@@ -31,6 +31,7 @@ jobs:
           grep -q '<link rel="canonical"' website/youtube/index.html
           test -d website/curriculum
           test -d website/lessons/01
+          test -d website/lessons/02
           test -d website/youtube
           echo "Required structure OK"
 
@@ -60,3 +61,6 @@ jobs:
 
       - name: Validate PEIA lesson 01
         run: node scripts/check-lesson-01.mjs
+
+      - name: Validate PEIA lesson 02
+        run: node scripts/check-lesson-02.mjs
